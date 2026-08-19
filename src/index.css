@@ -1,0 +1,159 @@
+/* Times New Roman is a system-installed font on Windows/macOS; provide fallback serif for Linux/mobile */
+/* JetBrains Mono retained for data/code labels only */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light theme (default) */
+  --bg: 248 250 252;          /* slate-50 */
+  --bg-elev: 255 255 255;
+  --surface: 255 255 255;
+  --surface-2: 241 245 249;
+  --text: 15 23 42;           /* slate-900 */
+  --text-muted: 71 85 105;    /* slate-600 */
+  --text-faint: 100 116 139;  /* slate-500 */
+  --border: 226 232 240;      /* slate-200 */
+  --border-strong: 203 213 225;
+  --glass-bg: 255 255 255;
+  --glass-opacity: 0.7;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 7 14 26;              /* navy-950 */
+  --bg-elev: 13 23 40;
+  --surface: 13 23 40;
+  --surface-2: 21 35 61;
+  --text: 241 245 249;
+  --text-muted: 148 163 184;
+  --text-faint: 100 116 139;
+  --border: 31 52 87;
+  --border-strong: 42 69 112;
+  --glass-bg: 13 23 40;
+  --glass-opacity: 0.55;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.section-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+body {
+  @apply font-sans antialiased;
+  background-color: rgb(var(--bg));
+  color: rgb(var(--text));
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: rgba(174, 1, 88, 0.25);
+  color: inherit;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgb(var(--bg)); }
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border-strong));
+  border-radius: 9999px;
+  border: 2px solid rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb:hover { background: #ae0158; }
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(148,163,184,0.10) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148,163,184,0.10) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-dotgrid {
+    background-image: radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+  .mask-fade-edges {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-500 via-brand-600 to-brand-700 bg-clip-text text-transparent;
+  }
+  .gradient-text-gold {
+    @apply bg-gradient-to-r from-gold-400 to-gold-600 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    background: rgba(var(--glass-bg) / var(--glass-opacity));
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(var(--border) / 0.7);
+  }
+  .glass-strong {
+    background: rgba(var(--glass-bg) / 0.85);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(var(--border) / 0.8);
+  }
+
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  }
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; }
+
+  .text-grad-brand {
+    background: linear-gradient(135deg, #ae0158 0%, #d62b6f 60%, #e84a8e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .shadow-brand {
+    box-shadow: 0 20px 60px -25px rgba(174,1,88,0.45);
+  }
+  .ring-brand {
+    box-shadow: 0 0 0 1px rgba(174,1,88,0.25), 0 20px 60px -30px rgba(174,1,88,0.35);
+  }
+
+  .glow-brand {
+    box-shadow: 0 0 0 1px rgba(174,1,88,0.18), 0 24px 70px -30px rgba(174,1,88,0.5);
+  }
+
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide native cursor on desktop when custom cursor active */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
