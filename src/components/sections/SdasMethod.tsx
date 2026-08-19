@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
 import { Section, Reveal } from '@/components/ui/Primitives';
 import { SDAS_METHOD } from '@/data/features';

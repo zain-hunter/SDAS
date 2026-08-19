@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Section, SectionHeader, Reveal } from '@/components/ui/Primitives';
 import { JOURNEY_LEVELS } from '@/data/curriculum';
 import { Check } from 'lucide-react';

@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Section, SectionHeader, Reveal } from '@/components/ui/Primitives';
 import { PROGRAMS, type Program } from '@/data/programs';
 
